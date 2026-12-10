@@ -116,7 +116,13 @@ class Voice:
             route_audio_io_through_soundfile()
             directory = self.model_dir or default_model_dir()
             loader = _load_low_memory if self.low_memory else _load_standard
-            model = loader(directory)
+            try:
+                model = loader(directory)
+            except RuntimeError as error:
+                message = str(error).lower()
+                if "alloc" in message or "memory" in message:
+                    raise RuntimeError("Not enough RAM to load the model. Run again with --low-memory.") from error
+                raise
             model.eval()
             self._model = model
         return self._model
