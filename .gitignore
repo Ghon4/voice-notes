@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# voice recordings and generated notes stay on the machine
+voices/*
+!voices/README.md
+out/
+*.wav
+*.ogg
+*.mp3
+*.m4a
