@@ -48,12 +48,31 @@ def normalize(samples: np.ndarray, peak: float = 0.9) -> np.ndarray:
     return samples * (peak / top)
 
 
-def prepare_reference(source: str | Path, target: str | Path) -> Path:
-    """Trim and level a reference clip, keeping its own sample rate.
+def select_window(samples: np.ndarray, rate: int = SAMPLE_RATE, seconds: float = 25.0, frame_ms: int = 30) -> np.ndarray:
+    """Pick the densest stretch of speech from a long recording.
+
+    The model conditions on about half a minute no matter how much you give it, so a
+    minute-long file is better spent on its best 25 seconds than on its first 25.
+    """
+    window = int(seconds * rate)
+    if len(samples) <= window:
+        return samples
+    frame = max(1, int(rate * frame_ms / 1000))
+    frames = len(samples) // frame
+    energy = np.sqrt((samples[: frames * frame].reshape(frames, frame) ** 2).mean(axis=1))
+    steps = max(1, window // frame)
+    rolling = np.convolve(energy, np.ones(steps) / steps, mode="valid")
+    start = int(np.argmax(rolling)) * frame
+    return samples[start : start + window]
+
+
+def prepare_reference(source: str | Path, target: str | Path, window_seconds: float = 25.0) -> Path:
+    """Trim, window and level a reference clip, keeping its own sample rate.
 
     The model resamples the reference itself, so there is no reason to do it twice.
     """
     samples, rate = read(source)
+    samples = select_window(samples, rate, window_seconds)
     return write(target, normalize(trim_silence(samples, rate)), rate)
 
 

@@ -46,6 +46,9 @@ Six to thirty seconds of clean speech, one speaker, no music behind it, phone
 held closer than usual. Save it as `voices/me.wav`. Any format libsndfile reads
 works, so a WhatsApp voice note renamed to `.ogg` is fine.
 
+Longer is allowed. The model only conditions on about half a minute, so a longer
+recording is scanned for its densest 25 seconds instead of being cut at the start.
+
 ## Use it
 
 ```powershell

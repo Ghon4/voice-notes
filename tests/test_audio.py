@@ -50,3 +50,17 @@ def test_prepare_reference_keeps_the_source_rate(tmp_path):
 
 def test_duration():
     assert audio.duration(np.zeros(12000, dtype=np.float32)) == 0.5
+
+
+def test_select_window_finds_the_speech():
+    rate = 24000
+    samples = np.zeros(rate * 60, dtype=np.float32)
+    samples[rate * 40 : rate * 45] = 0.4
+    picked = audio.select_window(samples, rate, seconds=10)
+    assert len(picked) == rate * 10
+    assert np.max(np.abs(picked)) > 0.3
+
+
+def test_select_window_leaves_short_clips_alone():
+    samples = np.zeros(24000, dtype=np.float32)
+    assert len(audio.select_window(samples, 24000, seconds=25)) == 24000
