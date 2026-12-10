@@ -75,6 +75,15 @@ straight from disk, which keeps peak memory near 1.8 GB instead of spiking past
 python -m voice_notes say "..." -v me --low-memory
 ```
 
+
+## Egyptian Arabic, without a GPU
+
+XTTS reads Arabic as Modern Standard Arabic, and an Egyptian ear hears that immediately. For
+Egyptian there is a better base: VoxCPM2 with the BA engine around it, which handles Egyptian
+numbers, loanwords and reference transcripts. It needs a CUDA GPU, so `colab/voice_note_egyptian_colab.ipynb`
+runs it on a free Colab T4 with nothing installed and no card. Same idea, different engine, and the
+notebook says plainly when the free machine cannot do something.
+
 ## Languages
 
 `en ar es fr de it pt pl tr ru nl cs zh-cn ja hu ko hi`, chosen with `-l`.
