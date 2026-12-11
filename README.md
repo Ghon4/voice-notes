@@ -95,18 +95,19 @@ voice, then converts an Egyptian Arabic line (spoken by `edge-tts
 ar-EG-ShakirNeural`) into that timbre. Egyptian pronunciation comes from the
 text-to-speech side, the voice itself comes from the trained model.
 
-What it asks for: a free Colab T4 GPU, and nothing else. It does **not** ask for
-Google Drive access. You pick `dataset.zip` from your own computer in a file
-dialog, and at the end it downloads `my_voice.wav` and the trained model
-`mohamed.pth` to your Downloads folder.
+What it asks for: a free Colab T4 GPU and permission to write one folder in
+Drive, `MyDrive/voice-notes-output/`. That folder is the entire Drive footprint.
+You pick `dataset.zip` from your own computer in a file dialog, and at the end
+four files land in that folder: `my_voice.wav`, `mohamed.pth`, `mohamed.index`
+and `config.json`.
 
 Applio, the training engine, is pinned to commit `804d9305` (2026-12-06) and
 fetched at that commit, so the code that runs is the code that was tested.
 
 The honest limits: a Colab runtime is wiped when it ends, so a dropped session
-means starting the run again from the top. Nothing is kept between runs and
-nothing is written to Google Drive. Training is 200 epochs on a T4; the cell
-prints every step, and the whole job is one cell.
+means starting the run again from the top; the Drive folder is what survives.
+Training is 200 epochs on a T4, roughly 25 minutes on 75 clips of a few seconds
+each. The cell prints every step, and the whole job is one cell.
 
 ## Languages
 
