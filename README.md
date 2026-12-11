@@ -87,6 +87,27 @@ numbers, loanwords and reference transcripts. It needs a CUDA GPU, so `colab/voi
 runs it on a free Colab T4 with nothing installed and no card. Same idea, different engine, and the
 notebook says plainly when the free machine cannot do something.
 
+## A trained voice, Egyptian Arabic, on a free GPU
+
+Zero-shot is not the only route. `colab/train_voice_colab.ipynb` trains a small
+RVC model on my own recordings instead: it learns the timbre from 75 clips of my
+voice, then converts an Egyptian Arabic line (spoken by `edge-tts
+ar-EG-ShakirNeural`) into that timbre. Egyptian pronunciation comes from the
+text-to-speech side, the voice itself comes from the trained model.
+
+What it asks for: a free Colab T4 GPU, and nothing else. It does **not** ask for
+Google Drive access. You pick `dataset.zip` from your own computer in a file
+dialog, and at the end it downloads `my_voice.wav` and the trained model
+`mohamed.pth` to your Downloads folder.
+
+Applio, the training engine, is pinned to commit `804d9305` (2026-12-06) and
+fetched at that commit, so the code that runs is the code that was tested.
+
+The honest limits: a Colab runtime is wiped when it ends, so a dropped session
+means starting the run again from the top. Nothing is kept between runs and
+nothing is written to Google Drive. Training is 200 epochs on a T4; the cell
+prints every step, and the whole job is one cell.
+
 ## Languages
 
 `en ar es fr de it pt pl tr ru nl cs zh-cn ja hu ko hi`, chosen with `-l`.
